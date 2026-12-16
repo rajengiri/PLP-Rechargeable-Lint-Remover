@@ -115,25 +115,21 @@ export async function POST(request: NextRequest) {
 
     await saveOrderToSheet(order);
 
+    let emailSent = true;
+
     try {
       await sendOrderEmails(order);
     } catch (emailError) {
+      emailSent = false;
       console.error("Order saved but email delivery failed", {
         orderId: order.orderId,
         error: emailError,
       });
-      return NextResponse.json(
-        {
-          error:
-            "Your order was saved, but the confirmation email could not be completed. Please do not submit again; contact support with this order ID.",
-          orderId: order.orderId,
-        },
-        { status: 502 }
-      );
     }
 
     return NextResponse.json({
       success: true,
+      emailSent,
       order: {
         orderId: order.orderId,
         productName: order.productName,

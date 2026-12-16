@@ -65,6 +65,7 @@ export function CheckoutForm() {
         product: data.order.productName,
         quantity: String(data.order.quantity),
         total: String(data.order.totalPrice),
+        emailSent: data.emailSent ? "1" : "0",
       });
       router.push("/thank-you?" + params.toString());
     } catch {

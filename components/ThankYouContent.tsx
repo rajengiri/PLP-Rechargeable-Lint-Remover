@@ -10,6 +10,7 @@ export function ThankYouContent() {
   const product = params.get("product") || PRODUCT.name;
   const quantity = Math.max(1, Number(params.get("quantity")) || 1);
   const total = Math.max(0, Number(params.get("total")) || PRODUCT.unitPrice);
+  const emailSent = params.get("emailSent") !== "0";
 
   return (
     <main className="grain relative grid min-h-screen place-items-center overflow-hidden bg-cream px-5 py-12">
@@ -21,7 +22,7 @@ export function ThankYouContent() {
         <p className="mt-7 text-xs font-black uppercase tracking-[.18em] text-sage">Order received</p>
         <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl">Thank you for your order!</h1>
         <p className="mx-auto mt-5 max-w-lg text-base leading-7 text-cocoa/65">
-          Our sales representative will call you soon to confirm your order.
+          Your order is confirmed. Our sales representative will contact you soon with further information.
         </p>
 
         <div className="mt-8 overflow-hidden rounded-3xl border border-cocoa/10 bg-cream text-left">
@@ -38,7 +39,9 @@ export function ThankYouContent() {
         </div>
 
         <div className="mt-7 rounded-2xl bg-[#eef5ee] p-4 text-sm leading-6 text-sage">
-          A confirmation email has been sent to the email address provided at checkout.
+          {emailSent
+            ? "Thank you! A confirmation email has been sent. You will receive further information soon."
+            : "Thank you! Your order has been saved successfully. You will receive further information soon by phone or email."}
         </div>
 
         <Link href="/" className="button-primary mt-8 min-w-48">Back to Home</Link>
